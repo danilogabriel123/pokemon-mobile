@@ -11,6 +11,10 @@ const routes: Routes = [
     redirectTo: 'home',
     pathMatch: 'full'
   },
+  {
+    path: 'outro-pokemon',
+    loadChildren: () => import('./outro-pokemon/outro-pokemon.module').then( m => m.OutroPokemonPageModule)
+  },
 ];
 
 @NgModule({

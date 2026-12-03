@@ -1,0 +1,45 @@
+<ion-header>
+  <ion-toolbar color="secondary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Outro Pokémon Aleatório</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-button expand="block" color="secondary" (click)="buscarOutroPokemon()" [disabled]="carregando">
+    Buscar Outro Pokémon
+  </ion-button>
+
+  <ion-button expand="block" fill="outline" color="secondary" routerLink="/home" class="ion-margin-top">
+    Voltar para Tela 1
+  </ion-button>
+
+  <div *ngIf="carregando" class="ion-text-center ion-margin-top">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Buscando outro Pokémon...</p>
+  </div>
+
+  <ion-card *ngIf="erro" color="danger" class="ion-margin-top">
+    <ion-card-content>
+      {{ erro }}
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card *ngIf="pokemon && !carregando" class="ion-margin-top ion-text-center">
+    <ion-img
+      [src]="pokemon.sprites?.front_default"
+      [alt]="pokemon.name"
+      style="width: 150px; height: 150px; margin: 0 auto;">
+    </ion-img>
+
+    <ion-card-header>
+      <ion-card-title class="ion-text-capitalize">{{ pokemon.name }}</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <p><strong>Peso:</strong> {{ pesoKg }} kg</p>
+    </ion-card-content>
+  </ion-card>
+</ion-content>
